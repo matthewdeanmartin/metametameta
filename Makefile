@@ -180,9 +180,6 @@ check315: test315
 	@echo "Python $(PY315) checks passed."
 
 
-#.PHONY: publish_test
-#publish_test:
-#	rm -rf dist && poetry version minor && poetry build && twine upload -r testpypi dist/*
 
 .PHONY: build-dist
 build-dist:
