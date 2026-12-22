@@ -139,8 +139,7 @@ dev = [
     # The [all] extra pulls in google-re2, which has no cp315 wheel and fails to
     # build on Windows (missing absl headers). The base package is pure Python and
     # provides the `kaclm validate` functionality this repo actually uses.
-    "keepachangelog-manager-fork[fast]>=6.8.0,<7; python_version < '3.15'",
-    "keepachangelog-manager-fork[stdlib]>=6.8.0,<7; python_version >= '3.15'",
+    "keepachangelog-manager-fork>=6.11.1",
 ]
 
 [tool.black]
@@ -300,6 +299,8 @@ schema_version = "current"
 [[tool.changelogmanager.components]]
 name = "default"
 changelog = "CHANGELOG.md"
+# Only these; the repo also holds sample projects with versions of their own.
+version_files = ["pyproject.toml", "metametameta/__about__.py"]
 
 [tool.uv]
 
