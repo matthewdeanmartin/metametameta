@@ -2000,7 +2000,6 @@ source = { editable = "." }
 dependencies = [
     { name = "colorlog" },
     { name = "rich-argparse" },
-    { name = "toml" },
     { name = "totalhelp" },
 ]
 
@@ -2049,6 +2048,7 @@ dev = [
     { name = "ruff" },
     { name = "strip-docs", marker = "python_full_version >= '3.12'" },
     { name = "tabulate", extra = ["widechars"] },
+    { name = "toml" },
     { name = "tqdm" },
     { name = "troml-dev-status" },
     { name = "types-toml" },
@@ -2060,7 +2060,6 @@ dev = [
 requires-dist = [
     { name = "colorlog", specifier = ">=6.9.0" },
     { name = "rich-argparse", specifier = ">=1.7.1" },
-    { name = "toml", specifier = ">=0.10.2" },
     { name = "totalhelp", specifier = ">=0.1.1" },
 ]
 
@@ -2111,6 +2110,7 @@ dev = [
     { name = "ruff", specifier = ">=0.12.0" },
     { name = "strip-docs", marker = "python_full_version >= '3.12'", specifier = ">=1.0" },
     { name = "tabulate", extras = ["widechars"] },
+    { name = "toml", specifier = ">=0.10.2" },
     { name = "tqdm" },
     { name = "troml-dev-status", specifier = ">=0.6.0" },
     { name = "types-toml" },

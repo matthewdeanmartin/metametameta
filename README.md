@@ -16,6 +16,21 @@ Generate dunder metadata file with `__title__`, `__author__`, etc. Also tools to
 pipx install metametameta
 ```
 
+### Run from a git clone, without installing
+
+This needs only Python and tkinter: no pip, no virtual environment and no access to PyPI.
+
+```bash
+git clone https://github.com/matthewdeanmartin/metametameta.git
+cd metametameta
+python -m metametameta gui
+```
+
+No git? Use **Code > Download ZIP** on GitHub, unzip it, and run the last command in that folder.
+
+`pipx` and `pip` also install packages for colored logs and richer help. A clone runs without them. There are no
+optional extras.
+
 ## Usage
 
 Defaults to putting an `__about__.py` file in the module directory, assuming your package name is your main module name.

@@ -28,7 +28,6 @@ classifiers = [
 ]
 dependencies = [
     "rich_argparse>=1.7.1",
-    "toml>=0.10.2",
     "colorlog>=6.9.0",
     "totalhelp>=0.1.1"
 ]
@@ -96,6 +95,7 @@ dev = [
     # mpy
     "mypy",
     "types-toml",
+    "toml>=0.10.2",
     # reports
     "jinja2",
     "bug-trail-core>=3.1.0",

@@ -5,10 +5,9 @@ This module contains the function to generate the __about__.py file from the pyp
 from __future__ import annotations
 
 import logging
+import tomllib
 from pathlib import Path
 from typing import Any, cast
-
-import toml
 
 from metametameta.filesystem import write_to_file
 from metametameta.general import any_metadict, merge_sections, validate_about_file
@@ -27,8 +26,8 @@ def read_pep621_metadata(source: str = "pyproject.toml") -> dict[str, Any]:
         The [project] section of the pyproject.toml file.
     """
     # Read the pyproject.toml file
-    with open(source, encoding="utf-8") as file:
-        data = toml.load(file)
+    with open(source, "rb") as file:
+        data = tomllib.load(file)
 
     # Extract the [project] section
     project_data = data.get("project", {})

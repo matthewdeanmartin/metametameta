@@ -12,9 +12,6 @@ from collections.abc import Sequence
 from pathlib import Path
 from typing import Any
 
-import totalhelp
-from rich_argparse import RichHelpFormatter
-
 from metametameta import __about__, logging_config
 from metametameta.autodetect import detect_source
 from metametameta.filesystem import PackageDirectoryNotFoundError, find_existing_package_dir
@@ -27,6 +24,18 @@ from metametameta.from_setup_cfg import generate_from_setup_cfg, read_setup_cfg_
 from metametameta.from_setup_py import generate_from_setup_py, read_setup_py_metadata
 from metametameta.utils.cli_suggestions import SmartParser
 from metametameta.validate_sync import check_sync
+
+# These only improve the help output. A git clone runs without them.
+totalhelp: Any
+RichHelpFormatter: Any
+try:
+    import totalhelp
+except ImportError:
+    totalhelp = None
+try:
+    from rich_argparse import RichHelpFormatter
+except ImportError:
+    RichHelpFormatter = argparse.HelpFormatter
 
 
 def _configure_console_encoding() -> None:
@@ -252,7 +261,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         description="metametameta: Generate __about__.py from various sources.",
         formatter_class=formatter_class,
     )
-    totalhelp.add_totalhelp_flag(parser)
+    if totalhelp:
+        totalhelp.add_totalhelp_flag(parser)
 
     parser.add_argument("--version", action="version", version=f"%(prog)s {__about__.__version__}")
 

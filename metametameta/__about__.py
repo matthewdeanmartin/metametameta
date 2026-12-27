@@ -20,4 +20,4 @@ __readme__ = "README.md"
 __requires_python__ = ">=3.11"
 __keywords__ = ["packaging", "metadata"]
 __status__ = "5 - Production/Stable"
-__dependencies__ = ["rich_argparse>=1.7.1", "toml>=0.10.2", "colorlog>=6.9.0", "totalhelp>=0.1.1"]
+__dependencies__ = ["rich_argparse>=1.7.1", "colorlog>=6.9.0", "totalhelp>=0.1.1"]

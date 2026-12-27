@@ -7,9 +7,8 @@ Autodetects the primary source of project metadata.
 from __future__ import annotations
 
 import logging
+import tomllib
 from pathlib import Path
-
-import toml
 
 logger = logging.getLogger(__name__)
 
@@ -42,14 +41,14 @@ def detect_source(project_root: Path | None = None) -> str:
     pyproject_path = project_root / "pyproject.toml"
     if pyproject_path.is_file():
         try:
-            data = toml.load(pyproject_path)
+            data = tomllib.loads(pyproject_path.read_text(encoding="utf-8"))
             if "project" in data:
                 logger.debug("Found [project] section in pyproject.toml (PEP 621)")
                 primary_sources.append("pep621")
             if data.get("tool", {}).get("poetry"):
                 logger.debug("Found [tool.poetry] section in pyproject.toml")
                 primary_sources.append("poetry")
-        except toml.TomlDecodeError:
+        except tomllib.TOMLDecodeError:
             logger.warning("Could not parse pyproject.toml, skipping.")
 
     # Check for setup.cfg

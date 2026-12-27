@@ -6,9 +6,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 ### Added
+- Runs from a git clone with only the standard library; `rich_argparse`, `totalhelp` and `colorlog` are used when installed
 - Python 3.15 support.
 
 ### Changed
+- Reads TOML with `tomllib`, so the `toml` package is no longer a dependency
 - Requires Python 3.11 or newer; Python 3.9-3.10 are no longer supported.
 
 ## [0.1.14] - 2026-07-04

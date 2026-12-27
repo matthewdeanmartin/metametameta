@@ -4,6 +4,7 @@ Logging configuration.
 
 from __future__ import annotations
 
+import importlib.util
 import os
 from typing import Any
 
@@ -41,6 +42,9 @@ def generate_config(level: str = "DEBUG") -> dict[str, Any]:
             }
         },
     }
-    if os.environ.get("NO_COLOR") or os.environ.get("CI"):
+    has_colorlog = importlib.util.find_spec("colorlog") is not None
+    if not has_colorlog:
+        del config["formatters"]["colored"]
+    if not has_colorlog or os.environ.get("NO_COLOR") or os.environ.get("CI"):
         config["handlers"]["default"]["formatter"] = "standard"
     return config

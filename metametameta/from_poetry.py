@@ -6,10 +6,9 @@ pyproject.toml file.
 from __future__ import annotations
 
 import logging
+import tomllib
 from pathlib import Path
 from typing import Any
-
-import toml
 
 from metametameta import filesystem
 from metametameta.general import any_metadict, merge_sections, validate_about_file
@@ -54,8 +53,8 @@ def read_poetry_metadata(
         The [tool.poetry] section of the pyproject.toml file.
     """
     # Read the pyproject.toml file
-    with open(source, encoding="utf-8") as file:
-        data = toml.load(file)
+    with open(source, "rb") as file:
+        data = tomllib.load(file)
 
     # Extract the [tool.poetry] section
     poetry_data = data.get("tool", {}).get("poetry", {})
