@@ -1,6 +1,8 @@
 ---
 name: Create Draft Release
-concurrency: draft-release
+concurrency:
+  group: draft-release
+  cancel-in-progress: false
 on:
   push:
     branches: [main]
@@ -9,9 +11,10 @@ permissions:
   contents: read
 jobs:
   release:
+    name: Draft the merged, unpublished version
     runs-on: ubuntu-latest
     permissions:
-      contents: write
+      contents: write # Create or update the draft release.
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -29,4 +32,4 @@ jobs:
       - name: Creating Draft release
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: uv run kaclm github-release --repository ${{ github.repository }} --pending-only
+        run: uv run kaclm github-release --repository "$GITHUB_REPOSITORY" --pending-only
