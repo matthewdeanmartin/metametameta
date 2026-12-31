@@ -10,6 +10,8 @@ Generate dunder metadata file with `__title__`, `__author__`, etc. Also tools to
 [![Python Version](https://img.shields.io/pypi/pyversions/metametameta)](https://pypi.org/project/metametameta/)
 [![Release](https://img.shields.io/pypi/v/metametameta)](https://pypi.org/project/metametameta/)
 
+![metametameta previewing the __about__.py it generates from its own pyproject.toml metadata](https://raw.githubusercontent.com/matthewdeanmartin/metametameta/main/docs/images/metadata-preview.png)
+
 ## Installation
 
 ```bash
